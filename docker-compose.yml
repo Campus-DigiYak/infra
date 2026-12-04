@@ -8,7 +8,7 @@ services:
             POSTGRES_USER: ${POSTGRES_USER:-digiyak}
             POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-digiyak_dev_password}
         ports:
-            - "5432:5432"
+            - "5433:5432"
         volumes:
             - digiyak_pgdata:/var/lib/postgresql
             - ./postgres/init-extensions.sql:/docker-entrypoint-initdb.d/01-init-extensions.sql:ro
