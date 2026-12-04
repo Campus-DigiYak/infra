@@ -1,0 +1,51 @@
+name: Infra CI (Compose, Dockerfiles & Configs)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Docker Compose (using .env.example)
+        run: |
+          if [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+          docker compose config -q
+          echo "Docker Compose config is valid."
+
+      - name: Lint Dockerfiles with Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          recursive: true
+          failure-threshold: error
+
+      - name: Validate YAML & JSON files (OpenFreeMap & Paystack mocks)
+        run: |
+          python3 -c '
+          import glob, json, yaml, sys
+
+          for f in glob.glob("**/*.yml", recursive=True) + glob.glob("**/*.yaml", recursive=True):
+              try:
+                  with open(f) as s:
+                      list(yaml.safe_load_all(s))
+                  print(f"YAML OK: {f}")
+              except Exception as e:
+                  print(f"YAML ERROR in {f}: {e}")
+                  sys.exit(1)
+
+          for f in glob.glob("**/*.json", recursive=True):
+              try:
+                  with open(f) as s:
+                      json.load(s)
+                  print(f"JSON OK: {f}")
+              except Exception as e:
+                  print(f"JSON ERROR in {f}: {e}")
+                  sys.exit(1)
+          '
