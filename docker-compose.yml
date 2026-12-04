@@ -1,6 +1,6 @@
 services:
     postgres:
-        image: postgis/postgis:17-3.5
+        image: postgis/postgis:18-3.7-alpine
         container_name: digiyak-postgres
         restart: unless-stopped
         environment:
@@ -8,10 +8,10 @@ services:
             POSTGRES_USER: ${POSTGRES_USER:-digiyak}
             POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-digiyak_dev_password}
         ports:
-            - "5432:5432"
+            - "5433:5432"
         volumes:
-            - digiyak_pgdata:/var/lib/postgresql/data
-            - ./infra/postgres/init-extensions.sql:/docker-entrypoint-initdb.d/01-init-extensions.sql:ro
+            - digiyak_pgdata:/var/lib/postgresql
+            - ./postgres/init-extensions.sql:/docker-entrypoint-initdb.d/01-init-extensions.sql:ro
         healthcheck:
             test:
                 [
@@ -23,7 +23,7 @@ services:
             retries: 10
 
     redis:
-        image: redis:7-alpine
+        image: redis:8-alpine
         container_name: digiyak-redis
         restart: unless-stopped
         command: ["redis-server", "--appendonly", "yes"]
