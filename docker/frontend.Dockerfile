@@ -10,6 +10,9 @@ RUN pnpm install --frozen-lockfile || pnpm install
 
 FROM base AS builder
 ENV NEXT_OUTPUT_STANDALONE=true
+ARG NEXT_PUBLIC_API_URL
+RUN if [ -z "$NEXT_PUBLIC_API_URL" ]; then echo "NEXT_PUBLIC_API_URL is required when building the production frontend image." >&2; exit 1; fi
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm run build
