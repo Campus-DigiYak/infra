@@ -55,7 +55,7 @@ cd backend
 ./gradlew bootRun
 ```
 
-The Gradle wrapper downloads the repository-pinned Gradle version; a global Gradle installation is not needed. Local defaults connect to PostgreSQL at `localhost:5432` and Redis at `localhost:6379`.
+The Gradle wrapper downloads the repository-pinned Gradle version; a global Gradle installation is not needed. Local defaults connect to PostgreSQL at `localhost:5433` and Redis at `localhost:6379`.
 
 Backend tests:
 
